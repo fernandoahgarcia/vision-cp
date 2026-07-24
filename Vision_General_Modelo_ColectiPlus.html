@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Visión general del modelo de negocio ColectiPlus</title>
+<style>
+  :root{
+    --navy:#10243e;
+    --blue:#1f5f99;
+    --light:#eef4f8;
+    --line:#d8e2ea;
+    --text:#1d2935;
+    --muted:#667789;
+    --green:#1f7a5c;
+    --amber:#b67616;
+    --red:#a84646;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    color:var(--text);
+    background:#f4f7fa;
+    line-height:1.5;
+  }
+  .page{
+    max-width:1200px;
+    margin:28px auto;
+    background:white;
+    box-shadow:0 8px 28px rgba(16,36,62,.10);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy),#1b4771);
+    color:white;
+    padding:58px 64px;
+  }
+  header .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.13em;
+    font-size:13px;
+    opacity:.78;
+    margin-bottom:10px;
+  }
+  header h1{
+    margin:0;
+    font-size:42px;
+    line-height:1.15;
+    max-width:900px;
+  }
+  header p{
+    max-width:820px;
+    font-size:18px;
+    opacity:.9;
+    margin:18px 0 0;
+  }
+  main{padding:48px 64px 64px}
+  section{margin-bottom:54px}
+  h2{
+    color:var(--navy);
+    font-size:28px;
+    margin:0 0 18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--light);
+  }
+  h3{color:var(--blue);margin:0 0 10px;font-size:20px}
+  p{margin:8px 0}
+  .lead{font-size:18px;color:#33475b}
+  .grid{display:grid;gap:20px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    background:white;
+  }
+  .card.soft{background:var(--light)}
+  .card.warn{border-left:5px solid var(--amber)}
+  .card.risk{border-left:5px solid var(--red)}
+  .card.good{border-left:5px solid var(--green)}
+  .label{
+    display:inline-block;
+    border-radius:999px;
+    padding:5px 10px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    background:#e8f0f7;
+    color:var(--blue);
+    margin-bottom:10px;
+  }
+  .flow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:24px 0;
+  }
+  .node{
+    flex:1 1 180px;
+    min-height:92px;
+    border:2px solid var(--line);
+    border-radius:14px;
+    padding:18px;
+    text-align:center;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    color:var(--navy);
+  }
+  .node.primary{background:var(--navy);color:white;border-color:var(--navy)}
+  .node.accent{background:#eaf3fb;border-color:#a9c8e3}
+  .arrow{font-size:26px;color:var(--blue);font-weight:700}
+  .money{
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:18px;
+  }
+  .money .amount{
+    font-size:30px;
+    font-weight:800;
+    color:var(--navy);
+  }
+  .money small{color:var(--muted)}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:14px;
+    font-size:15px;
+  }
+  th,td{
+    padding:13px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    text-align:left;
+    background:var(--light);
+    color:var(--navy);
+  }
+  ul{margin:10px 0 0 20px;padding:0}
+  li{margin:7px 0}
+  .highlight{
+    font-size:22px;
+    font-weight:800;
+    color:var(--navy);
+    margin-top:8px;
+  }
+  .footnote{
+    font-size:13px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+  @media(max-width:800px){
+    .page{margin:0;border-radius:0}
+    header,main{padding:32px 22px}
+    header h1{font-size:32px}
+    .grid-2,.grid-3,.money{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg);width:100%;text-align:center}
+  }
+  @media print{
+    body{background:white}
+    .page{box-shadow:none;margin:0;max-width:none;border-radius:0}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="eyebrow">Visión general del modelo de negocio</div>
+  <h1>Evolución comercial y operativa de ColectiPlus</h1>
+  <p>Descripción sencilla del modelo anterior, la nueva estructura de reventa y el flujo económico planteado para la operación.</p>
+</header>
+
+<main>
+  <section>
+    <h2>1. Visión general</h2>
+    <p class="lead">
+      ColectiPlus nace como una estructura de comercialización más completa: deja de operar únicamente bajo un esquema de comisión y pasa a participar directamente en la compra y reventa del producto de Mutuus.
+    </p>
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="card good">
+        <span class="label">Antes</span>
+        <h3>Modelo comisionista</h3>
+        <p>La operación dependía de Mutuus para cobrar al cliente y posteriormente pagar una comisión.</p>
+      </div>
+      <div class="card good">
+        <span class="label">Ahora</span>
+        <h3>Modelo de reventa</h3>
+        <p>ColectiPlus compra el producto a Mutuus y lo revende directamente al cliente final.</p>
+      </div>
+      <div class="card good">
+        <span class="label">Objetivo</span>
+        <h3>Mayor control</h3>
+        <p>Centralizar contratos, cobro, margen, gastos operativos y administración dentro de ColectiPlus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Participantes de la operación</h2>
+    <table>
+      <thead>
+        <tr><th>Participante</th><th>Función dentro del modelo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>MetLife</strong></td><td>Proveedor original del producto asegurador.</td></tr>
+        <tr><td><strong>Mutuus</strong></td><td>Membresía que comercializa el producto de MetLife y lo provee a ColectiPlus.</td></tr>
+        <tr><td><strong>ColectiPlus</strong></td><td>Compra a Mutuus, revende al cliente, celebra contratos y recibe el pago.</td></tr>
+        <tr><td><strong>Cliente final</strong></td><td>Contrata el producto y realiza el pago directamente a ColectiPlus.</td></tr>
+        <tr><td><strong>Gustavo Rodríguez</strong></td><td>Figura histórica vinculada a la comisión registrada ante Mutuus.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Cómo operaba antes</h2>
+    <div class="flow">
+      <div class="node">MetLife</div><div class="arrow">→</div>
+      <div class="node">Mutuus</div><div class="arrow">→</div>
+      <div class="node">Cliente</div>
+    </div>
+
+    <div class="flow">
+      <div class="node accent">Cliente paga a Mutuus</div><div class="arrow">→</div>
+      <div class="node accent">Mutuus calcula la comisión</div><div class="arrow">→</div>
+      <div class="node accent">Se recibe la comisión</div>
+    </div>
+
+    <div class="card soft">
+      <h3>Características del modelo anterior</h3>
+      <ul>
+        <li>Mutuus mantenía la relación principal de cobro con el cliente.</li>
+        <li>La operación propia dependía del pago posterior de una comisión.</li>
+        <li>No existía un margen directo de reventa administrado por ColectiPlus.</li>
+        <li>La estructura anterior utilizaba a EDD para facturación, entidad que ya quedó fuera de la operación.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Cómo se quiere operar</h2>
+    <div class="flow">
+      <div class="node">MetLife</div><div class="arrow">→</div>
+      <div class="node">Mutuus</div><div class="arrow">→</div>
+      <div class="node primary">ColectiPlus</div><div class="arrow">→</div>
+      <div class="node">Cliente final</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card soft">
+        <h3>Compra a Mutuus</h3>
+        <ul>
+          <li>ColectiPlus adquiere el producto a un precio pactado.</li>
+          <li>Mutuus conserva su papel como proveedor del producto.</li>
+          <li>La relación comercial se mueve de comisión pura a compra y reventa.</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h3>Venta al cliente</h3>
+        <ul>
+          <li>ColectiPlus celebra su propio contrato con el cliente.</li>
+          <li>También entrega o incorpora el contrato de Mutuus.</li>
+          <li>El cliente paga directamente a ColectiPlus.</li>
+          <li>ColectiPlus administra el ingreso y el margen de la operación.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Flujo económico por operación</h2>
+    <div class="money">
+      <div class="card">
+        <small>Precio al cliente</small>
+        <div class="amount">$2,017</div>
+        <p>Importe recibido por ColectiPlus.</p>
+      </div>
+      <div class="card">
+        <small>Costo pagado a Mutuus</small>
+        <div class="amount">$1,800</div>
+        <p>Costo directo del producto.</p>
+      </div>
+      <div class="card">
+        <small>Margen inicial</small>
+        <div class="amount">$217</div>
+        <p>Antes de gastos, impuestos y operación.</p>
+      </div>
+    </div>
+
+    <div class="card warn" style="margin-top:20px">
+      <h3>Comisión histórica del 35%</h3>
+      <p>
+        Existe además una comisión pactada del 35% vinculada históricamente a Gustavo Rodríguez. La visión es que, en la nueva estructura, ese ingreso sea recibido dentro de ColectiPlus.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Función central de ColectiPlus</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Comercial</h3>
+        <p>Promoción, venta, seguimiento y cierre con el cliente final.</p>
+      </div>
+      <div class="card">
+        <h3>Administrativa</h3>
+        <p>Contratos, cobros, pagos, control de ingresos y gastos.</p>
+      </div>
+      <div class="card">
+        <h3>Operativa</h3>
+        <p>Personal, herramientas de trabajo, tecnología, atención y cobranza.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Estructura del personal</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="label">Alternativa 1</span>
+        <h3>Personal directo</h3>
+        <p>Los colaboradores forman parte directamente de ColectiPlus y la empresa concentra la operación laboral.</p>
+      </div>
+      <div class="card">
+        <span class="label">Alternativa 2</span>
+        <h3>Proveedor externo</h3>
+        <p>Parte de la operación laboral puede administrarse mediante un tercero especializado, manteniendo claridad sobre las funciones de cada participante.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Uso del margen y gastos de operación</h2>
+    <p class="lead">
+      Los ingresos y márgenes de ColectiPlus se destinan a sostener y hacer crecer la operación.
+    </p>
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="card">
+        <h3>Herramientas</h3>
+        <p>Computadoras, telefonía, software, mobiliario y equipo de trabajo.</p>
+      </div>
+      <div class="card">
+        <h3>Comercialización</h3>
+        <p>Publicidad, campañas digitales, generación de prospectos y capacitación.</p>
+      </div>
+      <div class="card">
+        <h3>Operación</h3>
+        <p>Sueldos, renta, servicios, administración y atención al cliente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>9. Resultado esperado del nuevo modelo</h2>
+    <div class="grid grid-2">
+      <div class="card good">
+        <h3>Mayor control del negocio</h3>
+        <ul>
+          <li>ColectiPlus cobra directamente.</li>
+          <li>Administra su margen de reventa.</li>
+          <li>Centraliza contratos y operación.</li>
+          <li>Define su propia estructura comercial.</li>
+        </ul>
+      </div>
+      <div class="card good">
+        <h3>Mayor claridad operativa</h3>
+        <ul>
+          <li>Mutuus queda como proveedor.</li>
+          <li>ColectiPlus queda como revendedor.</li>
+          <li>El cliente sabe a quién contrata y paga.</li>
+          <li>EDD queda completamente fuera del modelo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card good">
+      <div class="label">Síntesis</div>
+      <div class="highlight">MetLife provee → Mutuus comercializa → ColectiPlus revende → el cliente contrata y paga a ColectiPlus.</div>
+    </div>
+  </section>
+
+  <p class="footnote">
+    Documento de presentación general del modelo de negocio y de la evolución operativa de ColectiPlus.
+  </p>
+</main>
+</div>
+</body>
+</html>
